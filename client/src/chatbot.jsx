@@ -7,6 +7,12 @@ export default function Chatbot() {
     const [loading, setLoading] = useState(false);
     const [link , setLink] = useState(null)
 
+    function cleanAIResponse(text) {
+    return text
+        .replace(/[*#\/]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
     // GET request
     // useEffect(() => {
 
@@ -74,7 +80,7 @@ export default function Chatbot() {
 
             console.log("Response from Express:", res);
 
-            setAichat(res.msg);
+            setAichat(cleanAIResponse(res.msg));
             setLink(res.link)
             
             setChat("");
