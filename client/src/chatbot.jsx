@@ -45,10 +45,10 @@ export default function Chatbot() {
         if (!chat.trim()) return;
 
         setLoading(true);
-
+       const VITE_API_URL="http://localhost:3000/"
         try {
 
-            const response = await fetch("http://localhost:3000/apiai", {
+            const response = await fetch("https://ai-agent-server-fj0c.onrender.com/apiai", {
 
                 method: "POST",
 
